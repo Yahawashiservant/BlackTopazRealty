@@ -234,14 +234,16 @@ export class MemStorage implements IStorage {
       bedrooms: insertProperty.bedrooms ?? null,
       bathrooms: insertProperty.bathrooms ?? null,
       sqft: insertProperty.sqft ?? null,
+      features: insertProperty.features ?? null,
+      isTokenized: insertProperty.isTokenized ?? false,
+      tokenPrice: insertProperty.tokenPrice ?? null,
+      totalTokens: insertProperty.totalTokens ?? null,
+      availableTokens: insertProperty.availableTokens ?? null,
       yearBuilt: insertProperty.yearBuilt ?? null,
-      parking: insertProperty.parking ?? null,
-      amenities: insertProperty.amenities ?? null,
-      virtualTourUrl: insertProperty.virtualTourUrl ?? null,
+      propertyTax: insertProperty.propertyTax ?? null,
+      hoaFees: insertProperty.hoaFees ?? null,
       agentId: insertProperty.agentId ?? null,
-      featured: insertProperty.featured ?? false,
-      createdAt: new Date(),
-      updatedAt: insertProperty.updatedAt ?? null
+      createdAt: new Date()
     };
     this.properties.set(id, property);
     return property;
@@ -349,6 +351,8 @@ export class MemStorage implements IStorage {
     const inquiry: Inquiry = { 
       ...insertInquiry, 
       id, 
+      phone: insertInquiry.phone ?? null,
+      propertyId: insertInquiry.propertyId ?? null,
       status: "new",
       createdAt: new Date() 
     };
@@ -377,6 +381,8 @@ export class MemStorage implements IStorage {
     const token: PropertyToken = { 
       ...insertToken, 
       id, 
+      propertyId: insertToken.propertyId ?? null,
+      userId: insertToken.userId ?? null,
       purchaseDate: new Date() 
     };
     this.propertyTokens.set(id, token);
