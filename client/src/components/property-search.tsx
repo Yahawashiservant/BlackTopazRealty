@@ -25,8 +25,8 @@ export default function PropertySearch({ onSearch, loading }: PropertySearchProp
     location: "",
     type: "all",
     priceRange: "any",
-    bedrooms: "",
-    bathrooms: "",
+    bedrooms: "any",
+    bathrooms: "any",
   });
 
   const handleSearch = () => {
@@ -103,7 +103,7 @@ export default function PropertySearch({ onSearch, loading }: PropertySearchProp
                 <SelectValue placeholder="Any" />
               </SelectTrigger>
               <SelectContent className="bg-slate-medium border-gray-600">
-                <SelectItem value="" className="text-white hover:bg-slate-dark">Any</SelectItem>
+                <SelectItem value="any" className="text-white hover:bg-slate-dark">Any</SelectItem>
                 <SelectItem value="1" className="text-white hover:bg-slate-dark">1+</SelectItem>
                 <SelectItem value="2" className="text-white hover:bg-slate-dark">2+</SelectItem>
                 <SelectItem value="3" className="text-white hover:bg-slate-dark">3+</SelectItem>
