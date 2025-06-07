@@ -204,7 +204,14 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = this.currentUserId++;
-    const user: User = { ...insertUser, id };
+    const user: User = { 
+      ...insertUser, 
+      id,
+      firstName: insertUser.firstName ?? null,
+      lastName: insertUser.lastName ?? null,
+      phone: insertUser.phone ?? null,
+      role: insertUser.role ?? 'client'
+    };
     this.users.set(id, user);
     return user;
   }
@@ -223,7 +230,18 @@ export class MemStorage implements IStorage {
     const property: Property = { 
       ...insertProperty, 
       id, 
-      createdAt: new Date() 
+      status: insertProperty.status ?? 'active',
+      bedrooms: insertProperty.bedrooms ?? null,
+      bathrooms: insertProperty.bathrooms ?? null,
+      sqft: insertProperty.sqft ?? null,
+      yearBuilt: insertProperty.yearBuilt ?? null,
+      parking: insertProperty.parking ?? null,
+      amenities: insertProperty.amenities ?? null,
+      virtualTourUrl: insertProperty.virtualTourUrl ?? null,
+      agentId: insertProperty.agentId ?? null,
+      featured: insertProperty.featured ?? false,
+      createdAt: new Date(),
+      updatedAt: insertProperty.updatedAt ?? null
     };
     this.properties.set(id, property);
     return property;
@@ -291,6 +309,11 @@ export class MemStorage implements IStorage {
     const service: CleaningService = { 
       ...insertService, 
       id, 
+      status: insertService.status ?? 'pending',
+      propertyId: insertService.propertyId ?? null,
+      userId: insertService.userId ?? null,
+      duration: insertService.duration ?? null,
+      specialInstructions: insertService.specialInstructions ?? null,
       createdAt: new Date() 
     };
     this.cleaningServices.set(id, service);

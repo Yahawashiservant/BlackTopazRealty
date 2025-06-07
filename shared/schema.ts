@@ -154,17 +154,5 @@ export const propertyTokensRelations = relations(propertyTokens, ({ one }) => ({
   }),
 }));
 
-export type User = typeof users.$inferSelect;
-export type InsertUser = z.infer<typeof insertUserSchema>;
-
-export type Property = typeof properties.$inferSelect;
-export type InsertProperty = z.infer<typeof insertPropertySchema>;
-
-export type CleaningService = typeof cleaningServices.$inferSelect;
-export type InsertCleaningService = z.infer<typeof insertCleaningServiceSchema>;
-
-export type Inquiry = typeof inquiries.$inferSelect;
-export type InsertInquiry = z.infer<typeof insertInquirySchema>;
-
 export type PropertyToken = typeof propertyTokens.$inferSelect;
 export type InsertPropertyToken = z.infer<typeof insertPropertyTokenSchema>;
