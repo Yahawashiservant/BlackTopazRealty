@@ -1,4 +1,5 @@
 import { pgTable, text, serial, integer, boolean, decimal, timestamp } from "drizzle-orm/pg-core";
+import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -99,6 +100,60 @@ export const insertPropertyTokenSchema = createInsertSchema(propertyTokens).omit
 });
 
 // Types
+export type User = typeof users.$inferSelect;
+export type InsertUser = z.infer<typeof insertUserSchema>;
+
+export type Property = typeof properties.$inferSelect;
+export type InsertProperty = z.infer<typeof insertPropertySchema>;
+
+export type CleaningService = typeof cleaningServices.$inferSelect;
+export type InsertCleaningService = z.infer<typeof insertCleaningServiceSchema>;
+
+export type Inquiry = typeof inquiries.$inferSelect;
+export type InsertInquiry = z.infer<typeof insertInquirySchema>;
+
+// Relations
+export const usersRelations = relations(users, ({ many }) => ({
+  cleaningServices: many(cleaningServices),
+  inquiries: many(inquiries),
+  propertyTokens: many(propertyTokens),
+}));
+
+export const propertiesRelations = relations(properties, ({ many }) => ({
+  cleaningServices: many(cleaningServices),
+  inquiries: many(inquiries),
+  propertyTokens: many(propertyTokens),
+}));
+
+export const cleaningServicesRelations = relations(cleaningServices, ({ one }) => ({
+  property: one(properties, {
+    fields: [cleaningServices.propertyId],
+    references: [properties.id],
+  }),
+  user: one(users, {
+    fields: [cleaningServices.userId],
+    references: [users.id],
+  }),
+}));
+
+export const inquiriesRelations = relations(inquiries, ({ one }) => ({
+  property: one(properties, {
+    fields: [inquiries.propertyId],
+    references: [properties.id],
+  }),
+}));
+
+export const propertyTokensRelations = relations(propertyTokens, ({ one }) => ({
+  property: one(properties, {
+    fields: [propertyTokens.propertyId],
+    references: [properties.id],
+  }),
+  user: one(users, {
+    fields: [propertyTokens.userId],
+    references: [users.id],
+  }),
+}));
+
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
 
