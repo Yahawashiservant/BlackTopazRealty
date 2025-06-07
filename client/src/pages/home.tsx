@@ -48,15 +48,16 @@ export default function HomePage() {
               and white-glove cleaning services.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 animate-slide-up">
-              <Link href="/properties">
+              <Link href="/tokenization">
                 <Button className="btn-topaz text-lg px-8 py-4">
-                  Explore Properties
+                  <Coins className="mr-2 w-5 h-5" />
+                  Start Tokenized Investing
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
-              <Link href="/tokenization">
+              <Link href="/properties">
                 <Button variant="outline" className="btn-outline-topaz text-lg px-8 py-4">
-                  Learn About Tokenization
+                  Explore Properties
                 </Button>
               </Link>
             </div>
