@@ -602,6 +602,153 @@ export default function EnhancedTokenizationPage() {
         </div>
       </section>
 
+      {/* Investment Calculator */}
+      <section className="py-20 bg-obsidian">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6">Investment Calculator</h2>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+              Calculate your potential returns and see how tokenized real estate can grow your wealth.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12">
+            <Card className="bg-charcoal border-slate-dark">
+              <CardHeader>
+                <CardTitle className="text-2xl text-topaz">Investment Simulator</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium mb-2">Initial Investment ($)</label>
+                  <input 
+                    type="number" 
+                    className="w-full p-3 bg-obsidian border border-slate-dark rounded-lg text-white"
+                    placeholder="1,000"
+                    defaultValue="1000"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">Monthly Investment ($)</label>
+                  <input 
+                    type="number" 
+                    className="w-full p-3 bg-obsidian border border-slate-dark rounded-lg text-white"
+                    placeholder="500"
+                    defaultValue="500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">Investment Period (Years)</label>
+                  <input 
+                    type="number" 
+                    className="w-full p-3 bg-obsidian border border-slate-dark rounded-lg text-white"
+                    placeholder="5"
+                    defaultValue="5"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">Expected Annual Return (%)</label>
+                  <input 
+                    type="number" 
+                    className="w-full p-3 bg-obsidian border border-slate-dark rounded-lg text-white"
+                    placeholder="8.4"
+                    defaultValue="8.4"
+                  />
+                </div>
+                <Button className="w-full btn-topaz">
+                  <Calculator className="w-5 h-5 mr-2" />
+                  Calculate Returns
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-charcoal border-slate-dark">
+              <CardHeader>
+                <CardTitle className="text-2xl">Projected Results</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="text-center p-4 bg-obsidian rounded-lg">
+                    <div className="text-2xl font-bold text-topaz">$31,240</div>
+                    <div className="text-sm text-gray-400">Total Investment</div>
+                  </div>
+                  <div className="text-center p-4 bg-obsidian rounded-lg">
+                    <div className="text-2xl font-bold text-green-400">$45,892</div>
+                    <div className="text-sm text-gray-400">Portfolio Value</div>
+                  </div>
+                </div>
+                <div className="text-center p-4 bg-obsidian rounded-lg">
+                  <div className="text-3xl font-bold text-topaz">$14,652</div>
+                  <div className="text-sm text-gray-400">Total Profit</div>
+                  <div className="text-sm text-green-400">+46.9% Total Return</div>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Monthly Passive Income:</span>
+                    <span className="text-topaz font-semibold">$321</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Annual Dividend Yield:</span>
+                    <span className="text-topaz font-semibold">8.4%</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Property Appreciation:</span>
+                    <span className="text-green-400 font-semibold">12.3%</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-charcoal">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6">Frequently Asked Questions</h2>
+            <p className="text-xl text-gray-300">
+              Get answers to common questions about tokenized real estate investment.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            {[
+              {
+                question: "What is property tokenization?",
+                answer: "Property tokenization is the process of converting real estate assets into digital tokens on a blockchain. Each token represents a fractional ownership stake in the property, allowing investors to buy and sell shares like stocks."
+              },
+              {
+                question: "How secure are tokenized investments?",
+                answer: "Tokenized investments are secured by blockchain technology, making them tamper-proof and transparent. All ownership records are immutable and publicly verifiable. Additionally, properties are held in regulated SPVs (Special Purpose Vehicles) for legal protection."
+              },
+              {
+                question: "What are the minimum investment requirements?",
+                answer: "You can start investing with as little as $50. This low barrier to entry allows you to diversify across multiple properties and build a real estate portfolio gradually."
+              },
+              {
+                question: "How do I receive rental income?",
+                answer: "Rental income is automatically distributed to token holders monthly through smart contracts. The amount you receive is proportional to your token holdings in each property."
+              },
+              {
+                question: "Can I sell my tokens anytime?",
+                answer: "Yes, tokens can be traded 24/7 on our secondary marketplace. This provides unprecedented liquidity compared to traditional real estate investments, which can take months to sell."
+              },
+              {
+                question: "What fees are involved?",
+                answer: "We charge a 2% annual management fee and a 1% transaction fee on trades. There are no hidden fees, and all costs are transparently disclosed before investment."
+              }
+            ].map((faq, index) => (
+              <Card key={index} className="bg-obsidian border-slate-dark">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-semibold mb-3 text-topaz">{faq.question}</h3>
+                  <p className="text-gray-300">{faq.answer}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-br from-topaz/20 to-topaz/5">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
