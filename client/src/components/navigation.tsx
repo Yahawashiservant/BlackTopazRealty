@@ -21,7 +21,7 @@ export default function Navigation() {
   const navItems = [
     { href: "/properties", label: "Properties" },
     { href: "/services", label: "Services" },
-    { href: "/tokenization", label: "Tokenization" },
+    { href: "/tokenization", label: "Tokenization", highlight: true },
     { href: "/contact", label: "Contact" },
   ];
 
@@ -38,7 +38,7 @@ export default function Navigation() {
           {/* Logo */}
           <Link href="/">
             <h1 className="text-2xl font-bold text-topaz cursor-pointer">
-              Black Topaz Realty
+              P&PJ Solutions
             </h1>
           </Link>
 
@@ -48,11 +48,18 @@ export default function Navigation() {
               {navItems.map((item) => (
                 <Link key={item.href} href={item.href}>
                   <span
-                    className={`text-white hover:text-topaz transition-colors duration-300 cursor-pointer ${
+                    className={`transition-colors duration-300 cursor-pointer ${
+                      item.highlight 
+                        ? "text-topaz hover:text-yellow-400 font-semibold relative" 
+                        : "text-white hover:text-topaz"
+                    } ${
                       location === item.href ? "text-topaz" : ""
                     }`}
                   >
                     {item.label}
+                    {item.highlight && (
+                      <span className="absolute -top-1 -right-2 w-2 h-2 bg-topaz rounded-full animate-pulse"></span>
+                    )}
                   </span>
                 </Link>
               ))}

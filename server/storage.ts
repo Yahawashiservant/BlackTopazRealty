@@ -379,10 +379,11 @@ export class MemStorage implements IStorage {
   async createPropertyToken(insertToken: InsertPropertyToken): Promise<PropertyToken> {
     const id = this.currentTokenId++;
     const token: PropertyToken = { 
-      ...insertToken, 
-      id, 
+      id,
       propertyId: insertToken.propertyId ?? null,
       userId: insertToken.userId ?? null,
+      tokenAmount: insertToken.tokenAmount,
+      purchasePrice: insertToken.purchasePrice,
       purchaseDate: new Date() 
     };
     this.propertyTokens.set(id, token);
