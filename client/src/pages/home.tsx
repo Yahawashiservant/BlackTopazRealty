@@ -16,11 +16,18 @@ export default function HomePage() {
     queryKey: ["/api/properties"],
   });
 
-  const { data: stats } = useQuery({
+  interface PlatformStats {
+    totalTokenizedValue: number;
+    totalProperties: number;
+    totalTokenHolders: number;
+    averageReturn: number;
+  }
+
+  const { data: stats } = useQuery<PlatformStats>({
     queryKey: ["/api/stats"],
   });
 
-  const defaultStats = {
+  const defaultStats: PlatformStats = {
     totalTokenizedValue: 124000000,
     totalProperties: 156,
     totalTokenHolders: 8500,
@@ -83,7 +90,7 @@ export default function HomePage() {
               <Card className="bg-slate-dark border-gray-700 text-center">
                 <CardContent className="p-6">
                   <div className="text-3xl font-bold text-topaz mb-2">
-                    ${(stats.totalTokenizedValue / 1000000).toFixed(1)}M
+                    ${(displayStats.totalTokenizedValue / 1000000).toFixed(1)}M
                   </div>
                   <div className="text-gray-400">Total Tokenized Value</div>
                 </CardContent>
@@ -92,7 +99,7 @@ export default function HomePage() {
               <Card className="bg-slate-dark border-gray-700 text-center">
                 <CardContent className="p-6">
                   <div className="text-3xl font-bold text-green-400 mb-2">
-                    {stats.totalProperties}
+                    {displayStats.totalProperties}
                   </div>
                   <div className="text-gray-400">Active Properties</div>
                 </CardContent>
@@ -101,7 +108,7 @@ export default function HomePage() {
               <Card className="bg-slate-dark border-gray-700 text-center">
                 <CardContent className="p-6">
                   <div className="text-3xl font-bold text-blue-400 mb-2">
-                    {stats.totalTokenHolders.toLocaleString()}
+                    {displayStats.totalTokenHolders.toLocaleString()}
                   </div>
                   <div className="text-gray-400">Token Holders</div>
                 </CardContent>
@@ -110,7 +117,7 @@ export default function HomePage() {
               <Card className="bg-slate-dark border-gray-700 text-center">
                 <CardContent className="p-6">
                   <div className="text-3xl font-bold text-purple-400 mb-2">
-                    {stats.averageReturn}%
+                    {displayStats.averageReturn}%
                   </div>
                   <div className="text-gray-400">Avg. Annual Return</div>
                 </CardContent>
