@@ -84,7 +84,7 @@ export default function ContactPage() {
     {
       icon: Mail,
       title: "Email",
-      details: ["contact@pjpsolutions.com", "We respond within 24 hours"],
+      details: ["contact@jpjsolutions.com", "We respond within 24 hours"],
     },
     {
       icon: Clock,
@@ -99,7 +99,7 @@ export default function ContactPage() {
       <section className="py-20 bg-charcoal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold mb-4">Contact P&PJ Solutions</h1>
+            <h1 className="text-4xl font-bold mb-4">Contact J&PJ Solutions Inc.</h1>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               Ready to discover your next luxury property or explore investment opportunities? 
               Our expert team is here to guide you through every step.

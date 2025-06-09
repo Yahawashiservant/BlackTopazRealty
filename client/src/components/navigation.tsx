@@ -38,7 +38,7 @@ export default function Navigation() {
           {/* Logo */}
           <Link href="/">
             <h1 className="text-2xl font-bold text-topaz cursor-pointer">
-              P&PJ Solutions
+              J&PJ Solutions Inc.
             </h1>
           </Link>
 
