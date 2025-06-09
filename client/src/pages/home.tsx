@@ -5,6 +5,7 @@ import { ArrowRight, Building, Home, Coins, Fan, Star, TrendingUp, Users, Dollar
 import { Link } from "wouter";
 import PropertyCard from "@/components/property-card";
 import CleaningBooking from "@/components/cleaning-booking";
+import RecommendationWidgets from "@/components/recommendation-widgets";
 import { type Property } from "@shared/schema";
 import { useState } from "react";
 
@@ -18,6 +19,15 @@ export default function HomePage() {
   const { data: stats } = useQuery({
     queryKey: ["/api/stats"],
   });
+
+  const defaultStats = {
+    totalTokenizedValue: 124000000,
+    totalProperties: 156,
+    totalTokenHolders: 8500,
+    averageReturn: 8.4
+  };
+
+  const displayStats = stats || defaultStats;
 
   const featuredProperties = properties.slice(0, 3);
 
@@ -224,6 +234,19 @@ export default function HomePage() {
               </Button>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* AI-Powered Recommendations Section */}
+      <section className="py-20 bg-slate-darker">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold mb-4">AI-Powered Investment Tools</h2>
+            <p className="text-xl text-gray-300">
+              Get personalized recommendations and real-time market insights powered by advanced AI
+            </p>
+          </div>
+          <RecommendationWidgets />
         </div>
       </section>
 

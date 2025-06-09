@@ -22,6 +22,7 @@ export default function Navigation() {
     { href: "/properties", label: "Properties" },
     { href: "/services", label: "Services" },
     { href: "/tokenization", label: "Tokenization", highlight: true },
+    { href: "/ai-advisor", label: "AI Advisor", highlight: true },
     { href: "/contact", label: "Contact" },
   ];
 

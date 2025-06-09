@@ -10,6 +10,7 @@ import Properties from "@/pages/properties";
 import PropertyDetail from "@/pages/property-detail";
 import Services from "@/pages/services";
 import EnhancedTokenization from "@/pages/enhanced-tokenization";
+import TokenizationBot from "@/pages/tokenization-bot";
 import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
 
@@ -23,6 +24,7 @@ function Router() {
         <Route path="/properties/:id" component={PropertyDetail} />
         <Route path="/services" component={Services} />
         <Route path="/tokenization" component={EnhancedTokenization} />
+        <Route path="/ai-advisor" component={TokenizationBot} />
         <Route path="/contact" component={Contact} />
         <Route component={NotFound} />
       </Switch>

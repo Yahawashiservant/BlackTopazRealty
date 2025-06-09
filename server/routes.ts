@@ -241,6 +241,70 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Tokenization Bot endpoint
+  app.post("/api/tokenization-bot", async (req, res) => {
+    try {
+      const { question } = req.body;
+      
+      if (!question || typeof question !== 'string') {
+        return res.status(400).json({ error: "Question is required" });
+      }
+
+      const perplexityResponse = await fetch('https://api.perplexity.ai/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${process.env.PERPLEXITY_API_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: "llama-3.1-sonar-small-128k-online",
+          messages: [
+            {
+              role: "system",
+              content: "You are an expert real estate tokenization advisor for J&PJ Solutions Inc. Provide accurate, detailed, and professional answers about real estate tokenization, blockchain technology, investment strategies, market trends, regulatory considerations, and platform features. Focus on being educational while highlighting the benefits of tokenized real estate investment. Keep responses comprehensive but accessible to both beginners and experienced investors."
+            },
+            {
+              role: "user",
+              content: question
+            }
+          ],
+          max_tokens: 800,
+          temperature: 0.3,
+          top_p: 0.9,
+          search_domain_filter: ["perplexity.ai"],
+          return_images: false,
+          return_related_questions: false,
+          search_recency_filter: "month",
+          top_k: 0,
+          stream: false,
+          presence_penalty: 0,
+          frequency_penalty: 0.1
+        })
+      });
+
+      if (!perplexityResponse.ok) {
+        console.error('Perplexity API error:', perplexityResponse.status, perplexityResponse.statusText);
+        return res.status(500).json({ 
+          error: "Unable to process your question at this time. Please try again later." 
+        });
+      }
+
+      const perplexityData = await perplexityResponse.json();
+      const answer = perplexityData.choices?.[0]?.message?.content || 
+        "I apologize, but I couldn't generate a response to your question. Please try rephrasing it or contact our support team.";
+
+      res.json({ 
+        answer,
+        sources: perplexityData.citations || []
+      });
+    } catch (error) {
+      console.error('Tokenization bot error:', error);
+      res.status(500).json({ 
+        error: "An error occurred while processing your request. Please try again." 
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
