@@ -154,6 +154,93 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Property Recommendations endpoint
+  app.post("/api/recommendations", async (req, res) => {
+    try {
+      const { budget, riskTolerance, investmentGoals, location } = req.body;
+      
+      const perplexityResponse = await fetch('https://api.perplexity.ai/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${process.env.PERPLEXITY_API_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: "llama-3.1-sonar-small-128k-online",
+          messages: [
+            {
+              role: "system",
+              content: "You are a real estate investment advisor. Provide specific investment recommendations based on current market trends, focusing on tokenized real estate opportunities. Consider budget, risk tolerance, and investment goals. Return recommendations in JSON format with property types, locations, expected returns, and reasoning."
+            },
+            {
+              role: "user",
+              content: `Recommend tokenized real estate investments for: Budget: $${budget}, Risk tolerance: ${riskTolerance}, Goals: ${investmentGoals}, Preferred location: ${location || 'any'}. Provide 3-4 specific recommendations with current market data.`
+            }
+          ],
+          max_tokens: 600,
+          temperature: 0.2,
+          top_p: 0.9,
+          search_recency_filter: "week",
+          stream: false
+        })
+      });
+
+      if (!perplexityResponse.ok) {
+        return res.status(500).json({ error: "Unable to generate recommendations" });
+      }
+
+      const data = await perplexityResponse.json();
+      const recommendations = data.choices?.[0]?.message?.content || "";
+
+      res.json({ recommendations, sources: data.citations || [] });
+    } catch (error) {
+      console.error('Recommendations error:', error);
+      res.status(500).json({ error: "Failed to generate recommendations" });
+    }
+  });
+
+  // Market Insights endpoint
+  app.get("/api/market-insights", async (req, res) => {
+    try {
+      const perplexityResponse = await fetch('https://api.perplexity.ai/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${process.env.PERPLEXITY_API_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: "llama-3.1-sonar-small-128k-online",
+          messages: [
+            {
+              role: "system",
+              content: "Provide current real estate tokenization market insights including trends, hot markets, regulatory updates, and investment opportunities. Focus on data from the past month."
+            },
+            {
+              role: "user",
+              content: "What are the latest trends in real estate tokenization markets? Include hot geographic markets, average returns, and emerging opportunities."
+            }
+          ],
+          max_tokens: 500,
+          temperature: 0.1,
+          search_recency_filter: "week",
+          stream: false
+        })
+      });
+
+      if (!perplexityResponse.ok) {
+        return res.status(500).json({ error: "Unable to fetch market insights" });
+      }
+
+      const data = await perplexityResponse.json();
+      const insights = data.choices?.[0]?.message?.content || "";
+
+      res.json({ insights, sources: data.citations || [] });
+    } catch (error) {
+      console.error('Market insights error:', error);
+      res.status(500).json({ error: "Failed to fetch market insights" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

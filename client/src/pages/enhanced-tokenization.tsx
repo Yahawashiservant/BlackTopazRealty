@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import RecommendationWidgets from "@/components/recommendation-widgets";
 import { 
   Coins, 
   TrendingUp, 
@@ -746,6 +747,20 @@ export default function EnhancedTokenizationPage() {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* AI Recommendation Section */}
+      <section className="py-20 bg-obsidian">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6">AI-Powered Investment Recommendations</h2>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+              Get personalized investment suggestions based on real-time market data, your budget, and investment goals.
+            </p>
+          </div>
+          
+          <RecommendationWidgets />
         </div>
       </section>
 
